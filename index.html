@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zukunftswerkstatt Scherfede e. V. – Stele Kopfzeile</title>
+<title>Zukunftswerkstatt Scherfede e. V. – Stele Kopfzeile (Zeilentest)</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}
-/* Die 60 px Innenhöhe berücksichtigt die aktuell verwendete Galaxy-Autoskalierung.
-Das Signage-Element selbst bleibt 1080 x 120 px. */
+/* Diagnosetest: Die bekannten 60px Innenhöhe und 120px Galaxy-Elementhöhe bleiben vorerst unverändert. */
 .kopf{position:relative;width:100%;height:60px;background:#000;overflow:hidden}
 .links,.rechts{position:absolute;top:0;height:60px;min-width:0}
 .links{left:12px;right:51%}
@@ -17,11 +16,13 @@ Das Signage-Element selbst bleibt 1080 x 120 px. */
 .adresse,.wetter{position:absolute;top:33px;left:0;right:0;font-size:28px;line-height:27px;color:#f0f7f2;white-space:nowrap;letter-spacing:-.5px}
 .datum{font-size:34px}
 .wetter{font-size:27px}
+/* Testmarkierungen: Nummer jeweils direkt vor dem Text, ohne die Zeilenpositionen zu ändern. */
+.testnummer{display:inline-block;vertical-align:baseline;padding:0 5px;margin-right:5px;border-radius:3px;background:#ffe45c;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:.73em;font-weight:900;line-height:1.13;letter-spacing:0}
 </style>
 </head>
 <body>
-<header class="kopf" aria-label="Stele Kopfzeile">
-<section class="links"><div class="name">Zukunftswerkstatt Scherfede e. V.</div><div class="adresse">Dorftreff · Briloner Straße 30</div></section>
+<header class="kopf" aria-label="Stele Kopfzeile – Zeilentest">
+<section class="links"><div class="name"><span class="testnummer">1</span>Zukunftswerkstatt Scherfede e. V.</div><div class="adresse"><span class="testnummer">2</span>Dorftreff · Briloner Straße 30</div></section>
 <section class="rechts"><div class="datum" id="datetime">Datum und Uhrzeit werden geladen …</div><div class="wetter" id="weather">Wetter Scherfede wird geladen …</div></section>
 </header>
 <script>
@@ -32,7 +33,7 @@ function updateDate(){
 const now=new Date();
 const date=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
 const time=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);
-dateEl.textContent=date+' · '+time+' Uhr';
+dateEl.innerHTML='<span class="testnummer">1</span>'+date+' · '+time+' Uhr';
 }
 updateDate();setInterval(updateDate,15000);
 function symbol(code){
@@ -54,6 +55,7 @@ const tomorrowHi=Math.round(data.daily.temperature_2m_max[1]);
 const tomorrowLo=Math.round(data.daily.temperature_2m_min[1]);
 weatherEl.textContent=`${symbol(data.current.weather_code)} Jetzt ${current}° · Heute ${todayHi}° · Morgen ${symbol(data.daily.weather_code[1])} ${tomorrowLo}–${tomorrowHi}°C`;
 }catch(err){weatherEl.textContent='Wetterdaten momentan nicht verfügbar';}
+weatherEl.insertAdjacentHTML('afterbegin','<span class="testnummer">2</span>');
 }
 updateWeather();setInterval(updateWeather,15*60*1000);
 </script>
