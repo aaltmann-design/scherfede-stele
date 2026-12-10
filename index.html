@@ -1,62 +1,102 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zukunftswerkstatt Scherfede e. V. – Stele Kopfzeile (Zeilentest)</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zukunftswerkstatt Scherfede e. V. – Zeilenskala 1–10</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}
-/* Diagnosetest: Die bekannten 60px Innenhöhe und 120px Galaxy-Elementhöhe bleiben vorerst unverändert. */
-.kopf{position:relative;width:100%;height:60px;background:#000;overflow:hidden}
-.links,.rechts{position:absolute;top:0;height:60px;min-width:0}
-.links{left:12px;right:51%}
-.rechts{left:49%;right:12px;text-align:right}
-.name,.datum{position:absolute;top:0;left:0;right:0;font-weight:700;font-size:36px;line-height:34px;white-space:nowrap;letter-spacing:-.7px}
-.adresse,.wetter{position:absolute;top:33px;left:0;right:0;font-size:28px;line-height:27px;color:#f0f7f2;white-space:nowrap;letter-spacing:-.5px}
-.datum{font-size:34px}
-.wetter{font-size:27px}
-/* Testmarkierungen: Nummer jeweils direkt vor dem Text, ohne die Zeilenpositionen zu ändern. */
-.testnummer{display:inline-block;vertical-align:baseline;padding:0 5px;margin-right:5px;border-radius:3px;background:#ffe45c;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:.73em;font-weight:900;line-height:1.13;letter-spacing:0}
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #000; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+  /* DIAGNOSE: Exakt 120 CSS-Pixel, unabhängig von der Fensterhöhe. */
+  #kopf { position: relative; width: 100%; height: 120px; background: #000; overflow: hidden; border-top: 2px solid #ff5252; border-bottom: 2px solid #00e5db; }
+  /* Jede der zehn nummerierten Zonen ist 12 Pixel hoch. */
+  #skala { position: absolute; inset: 0 auto 0 0; width: 30px; display: grid; grid-template-rows: repeat(10, 1fr); z-index: 2; }
+  .marke { display: flex; justify-content: center; align-items: center; color: #ffe978; font-size: 10px; font-weight: 700; border-bottom: 1px solid #444; background: #272727; }
+  .marke.aktiv { color: #000; background: #ffe16a; }
+  #linien { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0, transparent 11px, #333 11px, #333 12px); opacity: .7; }
+  .textzeile { position: absolute; left: 36px; right: 12px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; min-height: 23px; }
+  /* Höhe 2 = 18px von oben; Höhe 9 = 102px von oben. */
+  #zeile2 { top: 18px; transform: translateY(-50%); }
+  #zeile9 { top: 102px; transform: translateY(-50%); }
+  .links, .rechts { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .links { text-align: left; }
+  .rechts { text-align: right; }
+  .haupt { font-weight: 700; font-size: 19px; line-height: 1.15; }
+  .neben { font-size: 18px; line-height: 1.15; color: #f0f7f2; }
+  #kennung { position: absolute; right: 4px; top: 47px; font-size: 12px; color: #ffe16a; letter-spacing: .5px; }
+  @media (max-width: 930px) {
+    .haupt { font-size: 14px; }
+    .neben { font-size: 13px; }
+    .textzeile { gap: 8px; }
+  }
+  @media (max-width: 650px) {
+    .haupt { font-size: 11px; }
+    .neben { font-size: 10px; }
+  }
 </style>
 </head>
 <body>
-<header class="kopf" aria-label="Stele Kopfzeile – Zeilentest">
-<section class="links"><div class="name"><span class="testnummer">1</span>Zukunftswerkstatt Scherfede e. V.</div><div class="adresse"><span class="testnummer">2</span>Dorftreff · Briloner Straße 30</div></section>
-<section class="rechts"><div class="datum" id="datetime">Datum und Uhrzeit werden geladen …</div><div class="wetter" id="weather">Wetter Scherfede wird geladen …</div></section>
+<header id="kopf" aria-label="Stele Testanzeige mit Zeilenskala">
+  <div id="linien"></div>
+  <div id="skala" aria-label="Höhenmarkierungen 1 bis 10">
+    <div class="marke">1</div>
+    <div class="marke aktiv">2</div>
+    <div class="marke">3</div>
+    <div class="marke">4</div>
+    <div class="marke">5</div>
+    <div class="marke">6</div>
+    <div class="marke">7</div>
+    <div class="marke">8</div>
+    <div class="marke aktiv">9</div>
+    <div class="marke">10</div>
+  </div>
+  <div id="zeile2" class="textzeile">
+    <div class="links haupt">Zukunftswerkstatt Scherfede e. V.</div>
+    <div class="rechts haupt" id="datum">Datum wird geladen …</div>
+  </div>
+  <div id="kennung">TEST: 2 / 9</div>
+  <div id="zeile9" class="textzeile">
+    <div class="links neben">Dorftreff · Briloner Straße 30</div>
+    <div class="rechts neben" id="wetter">Wetter wird geladen …</div>
+  </div>
 </header>
 <script>
 'use strict';
-const dateEl=document.getElementById('datetime');
-const weatherEl=document.getElementById('weather');
-function updateDate(){
-const now=new Date();
-const date=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
-const time=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);
-dateEl.innerHTML='<span class="testnummer">1</span>'+date+' · '+time+' Uhr';
+function datumAktualisieren() {
+  const jetzt = new Date();
+  const datum = new Intl.DateTimeFormat('de-DE', { timeZone:'Europe/Berlin', weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(jetzt);
+  const zeit = new Intl.DateTimeFormat('de-DE', { timeZone:'Europe/Berlin', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).format(jetzt);
+  document.getElementById('datum').textContent = datum + ' · ' + zeit + ' Uhr';
 }
-updateDate();setInterval(updateDate,15000);
-function symbol(code){
-if(code===0)return '☀️'; if(code<=3)return '⛅';
-if(code===45||code===48)return '🌫️';
-if(code>=51&&code<=67)return '🌧️';
-if(code>=71&&code<=77)return '❄️';
-if(code>=80&&code<=82)return '🌦️';
-if(code>=95)return '⛈️'; return '🌤️';
+function symbol(code) {
+  if (code === 0) return '☀️';
+  if (code <= 3) return '🌤️';
+  if (code === 45 || code === 48) return '🌫️';
+  if (code >= 51 && code <= 67) return '🌧️';
+  if (code >= 71 && code <= 86) return '🌨️';
+  if (code >= 95) return '⛈️';
+  return '☁️';
 }
-async function updateWeather(){
-try{
-const url='https://api.open-meteo.com/v1/forecast?latitude=51.53&longitude=9.03&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Europe%2FBerlin&forecast_days=2';
-const resp=await fetch(url,{cache:'no-store'});if(!resp.ok)throw new Error('Wetterdienst nicht erreichbar');
-const data=await resp.json();
-const current=Math.round(data.current.temperature_2m);
-const todayHi=Math.round(data.daily.temperature_2m_max[0]);
-const tomorrowHi=Math.round(data.daily.temperature_2m_max[1]);
-const tomorrowLo=Math.round(data.daily.temperature_2m_min[1]);
-weatherEl.textContent=`${symbol(data.current.weather_code)} Jetzt ${current}° · Heute ${todayHi}° · Morgen ${symbol(data.daily.weather_code[1])} ${tomorrowLo}–${tomorrowHi}°C`;
-}catch(err){weatherEl.textContent='Wetterdaten momentan nicht verfügbar';}
-weatherEl.insertAdjacentHTML('afterbegin','<span class="testnummer">2</span>');
+async function wetterAktualisieren() {
+  const ziel = document.getElementById('wetter');
+  try {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=51.538&longitude=9.038&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Europe%2FBerlin&forecast_days=2';
+    const antwort = await fetch(url, {cache:'no-store'});
+    if (!antwort.ok) throw new Error('Wetterdienst nicht erreichbar');
+    const daten = await antwort.json();
+    const aktuell = Math.round(daten.current.temperature_2m);
+    const heute = Math.round(daten.daily.temperature_2m_max[0]);
+    const morgenMin = Math.round(daten.daily.temperature_2m_min[1]);
+    const morgenMax = Math.round(daten.daily.temperature_2m_max[1]);
+    ziel.textContent = symbol(daten.current.weather_code) + ' Jetzt ' + aktuell + ' °C · Heute ' + heute + ' °C · Morgen ' + symbol(daten.daily.weather_code[1]) + ' ' + morgenMin + '–' + morgenMax + ' °C';
+  } catch (e) {
+    ziel.textContent = 'Wetterdaten momentan nicht verfügbar';
+  }
 }
-updateWeather();setInterval(updateWeather,15*60*1000);
+datumAktualisieren();
+wetterAktualisieren();
+setInterval(datumAktualisieren, 15000);
+setInterval(wetterAktualisieren, 900000);
 </script>
-</body></html>
+</body>
+</html>
