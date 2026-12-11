@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zukunftswerkstatt Scherfede e. V. – Zeilenskala 1–10</title>
+<title>Zukunftswerkstatt Scherfede e. V. – Test Schriftzonen 2–4 und 7–9</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: #000; color: #fff; font-family: Arial, Helvetica, sans-serif; }
@@ -15,24 +15,19 @@
   .marke.aktiv { color: #000; background: #ffe16a; }
   #linien { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0, transparent 11px, #333 11px, #333 12px); opacity: .7; }
   .textzeile { position: absolute; left: 36px; right: 12px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; min-height: 23px; }
-  /* Höhe 2 = 18px von oben; Höhe 9 = 102px von oben. */
-  #zeile2 { top: 18px; transform: translateY(-50%); }
-  #zeile9 { top: 102px; transform: translateY(-50%); }
+  /* Zone 2 bis 4 = y 12–48 px, Zone 7 bis 9 = y 72–108 px.
+     Mitte der Textbereiche: y=30 bzw. y=90 Pixel. */
+  #zeile2 { top: 12px; height:36px; }
+  #zeile9 { top: 72px; height:36px; }
+  .textzeile { min-height:0; }
   .links, .rechts { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .links { text-align: left; }
   .rechts { text-align: right; }
-  .haupt { font-weight: 700; font-size: 19px; line-height: 1.15; }
-  .neben { font-size: 18px; line-height: 1.15; color: #f0f7f2; }
+  .haupt { font-weight: 700; font-size: 30px; line-height: 1; }
+  .neben { font-size: 28px; line-height: 1; color: #f0f7f2; }
   #kennung { position: absolute; right: 4px; top: 47px; font-size: 12px; color: #ffe16a; letter-spacing: .5px; }
-  @media (max-width: 930px) {
-    .haupt { font-size: 14px; }
-    .neben { font-size: 13px; }
-    .textzeile { gap: 8px; }
-  }
-  @media (max-width: 650px) {
-    .haupt { font-size: 11px; }
-    .neben { font-size: 10px; }
-  }
+  /* Beim Diagnosetest KEINE automatische Schriftverkleinerung:
+     Überläufe werden in der Vorschau sichtbar und können gezielt behoben werden. */
 </style>
 </head>
 <body>
@@ -41,12 +36,12 @@
   <div id="skala" aria-label="Höhenmarkierungen 1 bis 10">
     <div class="marke">1</div>
     <div class="marke aktiv">2</div>
-    <div class="marke">3</div>
-    <div class="marke">4</div>
+    <div class="marke aktiv">3</div>
+    <div class="marke aktiv">4</div>
     <div class="marke">5</div>
     <div class="marke">6</div>
-    <div class="marke">7</div>
-    <div class="marke">8</div>
+    <div class="marke aktiv">7</div>
+    <div class="marke aktiv">8</div>
     <div class="marke aktiv">9</div>
     <div class="marke">10</div>
   </div>
@@ -54,7 +49,7 @@
     <div class="links haupt">Zukunftswerkstatt Scherfede e. V.</div>
     <div class="rechts haupt" id="datum">Datum wird geladen …</div>
   </div>
-  <div id="kennung">TEST: 2 / 9</div>
+  <div id="kennung">TEST: 2–4 / 7–9</div>
   <div id="zeile9" class="textzeile">
     <div class="links neben">Dorftreff · Briloner Straße 30</div>
     <div class="rechts neben" id="wetter">Wetter wird geladen …</div>
@@ -93,8 +88,23 @@ async function wetterAktualisieren() {
     ziel.textContent = 'Wetterdaten momentan nicht verfügbar';
   }
 }
+// Nur horizontale Überläufe begrenzen, vertikale Textpositionen bleiben unverändert.
+function zeilenbreitePruefen() {
+  document.querySelectorAll('.textzeile > div').forEach(el => {
+    el.style.fontSize = '';
+    const basis = parseFloat(getComputedStyle(el).fontSize);
+    if (el.scrollWidth > el.clientWidth) {
+      el.style.fontSize = Math.max(12, Math.floor(basis * el.clientWidth / el.scrollWidth)) + 'px';
+    }
+  });
+}
+const watcher = new MutationObserver(zeilenbreitePruefen);
+watcher.observe(document.getElementById('datum'), {childList:true, characterData:true, subtree:true});
+watcher.observe(document.getElementById('wetter'), {childList:true, characterData:true, subtree:true});
 datumAktualisieren();
 wetterAktualisieren();
+zeilenbreitePruefen();
+window.addEventListener('resize', zeilenbreitePruefen);
 setInterval(datumAktualisieren, 15000);
 setInterval(wetterAktualisieren, 900000);
 </script>
